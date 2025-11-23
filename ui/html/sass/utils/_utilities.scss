@@ -1,0 +1,27 @@
+.buttons {
+    height: 5rem;
+    min-width: 18rem;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    background-color: #376ba0;
+    border-style: none;
+    & span {
+        font-size: 1.7rem;
+        color: white;
+    }
+  }
+
+.table-danger {
+  color: red;
+  text-decoration: underline;
+}
+
+.system-button {
+  background-color: #4b2e90;
+  list-style-type: none;        
+  color: #ffffff;
+  padding: .5rem 1.1rem .5rem 1.1rem;
+  border-radius: .5rem;
+  margin-bottom: .5rem;
+  cursor: pointer;
+}

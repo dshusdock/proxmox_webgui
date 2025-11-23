@@ -1,0 +1,20 @@
+version: '3.8'
+services: 
+    main-server:
+        image: dshusdock/dbutil:v0.35
+        ports:
+            - "8442:8442"
+        volumes: 
+            - /mnt/allicatnasn1/allicat_inactive:/mnt/allicatnasn1/allicat_inactive
+    db:
+        image: mysql:8.0.26
+        environment:
+          MYSQL_ROOT_PASSWORD: my-secret-pw
+          MYSQL_DATABASE: udu
+        ports:
+            - "8306:3306"
+        volumes: 
+            - db-data:/var/lib/mysql_8
+volumes: 
+    db-data:
+        driver: local

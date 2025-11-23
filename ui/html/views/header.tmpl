@@ -1,0 +1,27 @@
+{{define "header"}}
+{{with.Tmplt.headervw}}
+<header class="top-header" x-data="header" x-init="onInit()" @click="onButtonClick(event)">
+    <h2>Unigy Database Utility</h2>
+    <p>{{.BuildVersion}}</p>
+    <div class="options_container" 
+        hx-post="/event/element/click"
+        hx-swap="innerHTML swap:.1s"
+        hx-target=".main-area"
+        hx-trigger="click"
+        hx-vals='js:{
+         "type": "btn",
+         "label": event.target.innerText,
+         "view_id": "headervw",
+         "view_str": event.target.getAttribute("id"),
+      }'>
+        <ul>
+            {{range.Data}}
+            <li id="{{.ID}}" class="{{.Class}}">{{.Lbl}}</li>
+            {{end}}
+        </ul>       
+    </div>
+</header>
+
+    
+{{end}}
+{{end}}

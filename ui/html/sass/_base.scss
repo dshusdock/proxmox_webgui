@@ -1,0 +1,51 @@
+// RESET
+*,
+*:after,
+*:before {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  // This defines what 1 rem is.
+  font-size: 62.5%;
+  min-height: 100%;
+}
+
+body {
+  box-sizing: border-box;
+  background-color: #cacfd4;
+  height: 100%;
+  overflow: hidden;
+  margin: 0; 
+}
+
+p {
+  //font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.main-div {
+  display: flex;
+  flex-direction: column;
+  //height: 100%;
+
+  // & button {
+  //   margin: 1rem;
+  //   width: 10rem;
+  //   height: 3rem;
+  //   border-radius: 1rem;
+  // }
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  background: radial-gradient(125% 125% at 50% 10%, #fff 40%, #63e 100%);
+  z-index: -10;
+}
+

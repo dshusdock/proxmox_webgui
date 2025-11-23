@@ -1,0 +1,793 @@
+{
+	"ButtonInfo": {
+		"generalsysteminfo": {
+			"Label": "Enterprise Info",
+			"Category": "System",
+			"TableName": "Enterprise Information",
+			"ColumnNameHeaderMapping": {
+				"Enterprise Name": "EnterpriseName",
+				"Enterprise Domain Name": "EnterpriseDomainName",
+				"Instance Name": "InstanceName",
+				"Instance Domain Name": "InstanceDomainName",
+				"ZoneId": "ZoneId",
+				"certificateAuthorityIP": "certificateAuthorityIP",
+                                "SoftwareVersion": "softwareVersion",
+				"name": "name",
+				"replicationEnabled": "replicationEnabled",
+                                "replicationRole": "replicationRole"
+			},
+			"SQLString": "select d.name as EnterpriseName, d.domainName as EnterpriseDomainName, c.name as InstanceName, c.domainName as InstanceDomainName, a.id as ZoneId, a.certificateAuthorityIP, a.name, a.softwareVersion, b.replicationEnabled, b.replicationRole from Zone a, InterzoneCommConfigZone b, Instance c, Enterprise d where d.id=c.parentEnterpriseId and c.id=a.parentInstanceId and b.id=a.interzoneCommConfigZoneId"
+		},
+		"zoneinfo": {
+			"Label": "Zone Info",
+			"Category": "System",
+			"TableName": "Zone Information",
+			"ColumnNameHeaderMapping": {
+				"Zone Cluster": "ZoneCluster",
+				"VIP Address": "vIPAddress",
+				"IP Address": "iPAddress",
+				"Host Name": "hostName",
+				"Mac Address": "macAddress",
+				"HARole": "haRole",
+				"HAState": "haState"
+			},
+			"SQLString": "select  a.parentZoneId as ZoneCluster, a.vIPAddress, c.iPAddress,c.hostName,c.macAddress,d.haRole,d.haState from ServerCluster a, ServerClusterDeviceServerServersMap b, Device c, DeviceServer d where a.id=b.serverClusterId and b.serversId=c.deviceServerId and c.deviceServerId=d.id"
+		},
+		"CCMinfo": {
+			"Label": "CCM Info",
+			"Category": "System",
+			"TableName": "CCM Information",
+			"ColumnNameHeaderMapping": {
+				"Host Name": "hostname",
+				"MAC Address": "macAddress",
+				"IP Address": "iPAddress",
+				"Parent Zone ID": "parentZoneId",
+				"Server Personality": "serverPersonality",
+				"HA Role": "haRole",
+				"HA State": "haState",
+				"Listen Address": "listenAddress"
+			},
+			"SQLString": "select a.hostname, a.macAddress, a.iPAddress,a.parentZoneId, b.serverPersonality,b.haRole,b.haState,c.listenAddress from Device a, DeviceServer b, ComponentAppServer c where a.deviceTypeId=5 and a.deviceServerId = b.id and b.componentAppServerId=c.id order by a.parentZoneId,a.iPAddress"
+		},
+		"MMifo": {
+			"Label": "Media Manager Info",
+			"Category": "System",
+			"TableName": "Media Manager Information",
+			"ColumnNameHeaderMapping": {
+				"Host Name": "hostname",
+				"MAC Address": "macAddress",
+				"IP Address": "iPAddress",
+				"Parent Zone ID": "parentZoneId",
+				"Server Personality": "serverPersonality",
+				"Request Operational State": "requestOperationalState"
+			},
+			"SQLString": "select a.hostname, a.macAddress, a.iPAddress,a.parentZoneId,b.serverPersonality, d.requestOperationalState from Device a, DeviceServer b,  ComponentMediaServer d where a.deviceTypeId=5 and a.deviceServerId = b.id and b.componentMediaServerId=d.id"
+		},
+		"MGinfo": {
+			"Label": "Media Gateway Info",
+			"Category": "System",
+			"TableName": "Media Gateway Information",
+			"ColumnNameHeaderMapping": {
+				"MG Name": "name",
+				"MAC Address": "macAddress",
+				"IP Address": "iPAddress",
+				"Parent Zone ID": "parentZoneId"
+			},
+			"SQLString": "select a.name, a.macAddress, a.iPAddress,a.parentZoneId from Device a where a.deviceTypeId=2"
+		},
+		"DeviceZoneInfo": {
+			"Label": "Device (BCP/Deploy/Current) Zone Info",
+			"Category": "System",
+			"TableName": "Device Zone",
+			"ColumnNameHeaderMapping": {
+				"MAC Address": "macAddress",
+				"IP Address": "IPAddress",
+				"Login Name": "loginName",
+				"Deploy Zone": "DeployZone",
+				"Bcp Zone": "BcpZone",
+				"Bcp Pref": "BcpPref",
+				"Current Zone": "CurrentZone"
+			},
+			"SQLString": "select a.macAddress, a.IPAddress, d.loginName, a.parentZoneId as 'DeployZone', b.backupZoneId as 'BcpZone',b.preference as 'BcpPref',c.zoneId as 'CurrentZone' from Device a, CDIBCPPreference b, LogonSession c, User d where a.id=b.parentDeviceId and a.id=c.deviceId and c.userId=d.id order by a.parentZoneId, a.macAddress,b.backupZoneId,b.preference"
+		},
+		"IQMAXTurretInventory": {
+			"Label": "IQMAX Turret Inventory",
+			"Category": "System",
+			"TableName": "IQMAX Turret Inventory",
+			"ColumnNameHeaderMapping": {
+				"Device ID": "id",
+				"MAC Address": "macAddress",
+				"IP Address": "iPAddress",
+				"Model": "model",
+				"Inventory Info": "inventoryInfo",
+				"inventory Registration Time": "inventoryRegistrationTime",
+				"User ID": "userId",
+				"Login Name": "loginName"
+			},
+			"SQLString": "select a.id, a.macAddress, a.iPAddress, a.model, a.inventoryInfo, a.inventoryRegistrationTime, b.userId, b.loginName from Device a left join (select d.deviceId, d.userId, e.loginName from LogonSession d, User e where d.userId=e.id) b on a.id=b.deviceId where a.model='IQMAX' and a.inventoryInfo like '%.0 hwpart%'"
+		},
+		"UserInfo": {
+			"Label": "User Info",
+			"Category": "User",
+			"TableName": "User Information",
+			"ColumnNameHeaderMapping": {
+				"User ID": "userid",
+				"User CDI ID": "usercdiid",
+				"Login Name": "loginname",
+				"Device ID": "deviceid",
+				"MAC Address": "macaddress",
+				"IP Address": "ip_address"
+			},
+			"SQLString": "select a.id as userid, a.userCDIId as usercdiid, a.loginName as loginname, d.id as deviceid, d.macAddress as macaddress, d.IPAddress as ip_address from User a left join (select c.userId, b.id, b.macAddress, b.IPAddress from Device b, LogonSession c where b.id=c.deviceId)d on a.id=d.userId order by a.loginName"
+		},
+		"CommunicationHistory": {
+			"Label": "Communication History",
+			"Category": "User",
+			"TableName": "Communication History",
+			"ColumnNameHeaderMapping": {
+				"User ID": "userId",
+				"Device ID": "deviceIdId",
+				"Date": "Date",
+				"Count": "Count"
+			},
+			"SQLString": "select distinct userId, deviceIdId, left(startTime,10) as 'Date', count(startTime) as 'Count' from CommunicationHistory where callType='record' group by left(startTime,10),userId"
+		},
+		"JobExecutionEvent": {
+			"Label": "Job Execution Event",
+			"Category": "User",
+			"TableName": "Job Execution Event",
+			"ColumnNameHeaderMapping": {
+				"Description": "Description",
+				"Date/Hour": "Date/Hour",
+				"Count": "Count"
+			},
+			"SQLString": "select distinct left(description, 22) as 'Description', left(startTime,13) as 'Date/Hour', count(startTime) as 'Count' from JobExecutionEvent group by left(description, 22),left(startTime,13)"
+		},
+		"JobSummary": {
+			"Label": "Job Summary",
+			"Category": "User",
+			"TableName": "Job Summary",
+			"ColumnNameHeaderMapping": {
+				"Description": "Description",
+				"Date/Hour": "Date/Hour",
+				"Zone ID": "zoneId",
+				"Count": "Count"
+			},
+			"SQLString": "select distinct left(description, 22) as 'Description', left(startTime,10) as 'Date/Hour', zoneId, count(startTime) as 'Count' from Job  group by left(description, 22),left(startTime,10),zoneId"
+		},
+		"RecordingMix": {
+			"Label": "Recording Mix",
+			"Category": "Recording",
+			"TableName": "Recording Mix",
+			"ColumnNameHeaderMapping": {
+				"User ID": "UserId",
+				"Login Name": "loginName",
+				"RecordMix ProfileId": "recordMixProfileId",
+				"RecordMix ID": "recordMixId",
+				"Mix": "Mix"
+			},
+			"SQLString": "select a.id as UserId, a.loginName, b.recordMixProfileId, c.recordMixId, d.uiName as Mix from User a, UserTurret b, RecordMixProfileOrder c, RecordMix d where a.userTurretId=b.id and b.recordMixProfileId=c.parentRecordMixProfileId and c.recordMixId=d.id order by a.id, b.recordMixProfileId, c.recordMixId"
+		},
+		"RecordingMixwthMask": {
+			"Label": "Recording Mix with Mask",
+			"Category": "Recording",
+			"TableName": "Recording Mix with  Mask",
+			"ColumnNameHeaderMapping": {
+				"User ID": "UserId",
+				"Login Name": "loginName",
+				"RecordMix ProfileId": "recordMixProfileId",
+				"RecordMix ID": "recordMixId",
+				"Sequence": "sequence",
+				"Mix": "Mix",
+				"Receive Source": "receiveSource",
+				"Transmit Source": "transmitSource"
+			},
+			"SQLString": "(select a.id as UserId, a.loginName, b.recordMixProfileId, c.recordMixId,c.sequence, d.uiName as Mix, conv(d.receiveSource,10,2) as receiveSource, conv(d.transmitSource,10,2) as transmitSource from User a, UserTurret b, RecordMixProfileOrder c, RecordMix d where a.userTurretId=b.id and b.recordMixProfileId=c.parentRecordMixProfileId and c.recordMixId=d.id order by a.loginName,b.recordMixProfileId, c.sequence) union (select a.id as UserId, a.loginName, b.recordMixProfileId, c.recordMixId,c.sequence, d.uiName as Mix, conv(d.receiveSource,10,2) as receiveSource, conv(d.transmitSource,10,2) as transmitSource from User a, UserMercury b, RecordMixProfileOrder c, RecordMix d where a.userMercuryId=b.id and b.recordMixProfileId=c.parentRecordMixProfileId and c.recordMixId=d.id order by a.loginName,b.recordMixProfileId, c.sequence) union (select a.id as UserId, a.loginName, b.recordMixProfileId, c.recordMixId,c.sequence, d.uiName as Mix, conv(d.receiveSource,10,2) as receiveSource, conv(d.transmitSource,10,2) as transmitSource from User a, UserPulse b, RecordMixProfileOrder c, RecordMix d where a.userPulseId=b.id and b.recordMixProfileId=c.parentRecordMixProfileId and c.recordMixId=d.id order by a.loginName,b.recordMixProfileId, c.sequence) union (select a.id as UserId, a.loginName, b.recordMixProfileId, c.recordMixId,c.sequence, d.uiName as Mix, conv(d.receiveSource,10,2) as receiveSource, conv(d.transmitSource,10,2) as transmitSource from User a, UserUDA b, RecordMixProfileOrder c, RecordMix d where a.userUDAId=b.id and b.recordMixProfileId=c.parentRecordMixProfileId and c.recordMixId=d.id order by a.loginName,b.recordMixProfileId, c.sequence);"
+		},
+		"RecordingMixLoggedOn": {
+			"Label": "Recording Mix LogOnSession",
+			"Category": "Recording",
+			"TableName": "Recording Mix LogOnSession",
+			"ColumnNameHeaderMapping": {
+				"User ID": "UserId",
+				"Device ID": "deviceId",
+				"Login Name": "loginName",
+				"RecordMix ProfileId": "recordMixProfileId",
+				"Sequence": "sequence",
+				"RecordMix ID": "recordMixId",
+				"Mix": "Mix",
+				"Receive Source": "receiveSource",
+				"Transmit Source": "transmitSource"
+			},
+			"SQLString": "select a.id as UserId, f.deviceId, a.loginName, b.recordMixProfileId, c.sequence, c.recordMixId, d.uiName as Mix, conv(d.receiveSource,10,2) as receiveSource , conv(d.transmitSource,10,2) as transmitSource from User a left join(select deviceId, userId from LogonSession)f on a.id=f.userId, UserTurret b, RecordMixProfileOrder c, RecordMix d where a.userTurretId=b.id and b.recordMixProfileId=c.parentRecordMixProfileId and c.recordMixId=d.id order by a.id, b.recordMixProfileId, c.sequence"
+		},
+		"ButtonResourceAppearance": {
+			"Label": "Button Resource Appearance",
+			"Category": "Button",
+			"TableName": "Button Resource Appearance",
+			"ColumnNameHeaderMapping": {
+				"User ID": "userId",
+				"Login Name": "loginName",
+				"Button Number": "buttonNumber",
+				"Button Label": "buttonLabel",
+				"Resource AOR Id": "resourceAORId",
+				"Appearance": "appearance",
+				"Resource AOR": "resourceAOR",
+				"Location": "location",
+				"Zone ID": "Zone"
+			},
+			"SQLString": "select a.id as userId, a.loginName, b.buttonNumber, b.buttonLabel, c.resourceAORId, c.appearance, d.resourceAOR, e.name as location, f.zoneId as Zone from User a, Button b, ButtonResourceAppearance c, ResourceAOR d, DunkinLocation e, LogonSession f where a.userCDIId=b.parentUserCDIId and b.id=c.parentButtonId and c.resourceAORId=d.id and  a.homeLocationId=e.id and a.id=f.userId"
+		},
+		"CDIButtons": {
+			"Label": "Button Info",
+			"Category": "Button",
+			"TableName": "Button Information",
+			"ColumnNameHeaderMapping": {
+				"User ID": "id",
+				"Login Name": "loginName",
+				"Button Number": "buttonNumber",
+				"Incoming Action Rings": "incomingActionRings",
+				"Resource AOR Id": "resourceAORId",
+				"Appearance": "appearance",
+				"Button Resource Appearance ID": "id",
+				"Resource AOR": "resourceAOR",
+				"Device ID": "deviceId",
+				"MAC Address": "macAddress"
+			},
+			"SQLString": "select a.id,a.loginName,b.buttonNumber,b.incomingActionRings,c.resourceAORId,c.appearance,c.id,f.resourceAOR,d.deviceId,e.macAddress FROM User a,Button b,ButtonResourceAppearance c,LogonSession d,Device e,ResourceAOR f WHERE a.userCDIId = b.parentUserCDIId AND b.id = c.parentButtonId AND a.id = d.userId AND d.deviceId = e.id and c.resourceAORId = f.id"
+		},
+		"PersonalExt": {
+			"Label": "Personal Extension",
+			"Category": "User",
+			"TableName": "Personal Extensions",
+			"ColumnNameHeaderMapping": {
+				"User ID": "UserId",
+				"UserCDI ID": "UserCDIId",
+				"Login Name": "LoginName",
+				"Device ID": "DeviceId",
+				"MAC Address": "MacAddress",
+				"IP Address": "IP Address",
+				"Personal Ext": "PersExt"
+			},
+			"SQLString": "select a.id as UserId, a.userCDIId as UserCDIId, a.loginName as LoginName, d.id as DeviceId, d.macAddress as MacAddress, d.IPAddress as 'IP Address', d.id as resAorId, e.resourceAOR as PersExt from ResourceAOR e, UserCDI f, User a left join(select c.userId, b.id, b.macAddress, b.IPAddress from Device b, LogonSession c where b.id = c.deviceId)d on a.id = d.userId where e.id = f.personalExtensionId and a.userCDIId = f.id"
+		},
+		"ARDButtonInfo": {
+			"Label": "ARD Button Info",
+			"Category": "Button",
+			"TableName": "ARD Button Information",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"Button Label": "buttonLabel",
+				"Button Number": "buttonNumber",
+				"Auto Signal": "autoSignal",
+				"Signaling": "signaling"
+			},
+			"SQLString": "select a.loginName,b.buttonLabel,b.buttonNumber,b.autoSignal,d.signaling FROM User a,Button b,ButtonResourceAppearance c,ResourceAOR d WHERE a.userCDIId = b.parentUserCDIId AND b.id = c.parentButtonId and c.resourceAORId = d.id and d.signaling=false and b.autoSignal=true"
+		},
+		"ResAORsOnSpkr": {
+			"Label": "ResAOR On Spkr with LineTypes",
+			"Category": "Resource AOR",
+			"TableName": "ResAOR On Spkr with LineTypes",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDI ID": "userCDIId",
+				"TrtZone": "TrtZone",
+				"Speaker Number": "speakerNumber",
+				"Label": "label",
+				"ActiveStatus": "activeStatus",
+				"ResourceAORId": "resourceAORId",
+				"ResourceAOR": "resourceAOR",
+				"Appearance": "appearance",
+				"ResType": "ResType",
+				"MBR-MRD/Hoot": "MBR-MRD/Hoot",
+				"Sig-MRD": "Sig-MRD",
+				"Hoot": "Hoot",
+				"resAorZone": "resAorZone",
+				"resZoneActive": "resZoneActive"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, f.zoneId as 'TrtZone', b.speakerNumber, b.label, b.activeStatus, c.id as 'resourceAORId',c.resourceAOR, b.appearance, c.type as 'ResType', c.mediaBridgeRequired as 'MBR-MRD/Hoot', c.signaling as 'Sig-MRD', c.hoot as 'Hoot', g.zoneId as 'resAorZone', g.active as 'resZoneActive' from User a, UserSpeakerChannel b, ResourceAOR c, LogonSession f, ResourceZone g where a.userCDIId=b.parentUserCDIId and b.resourceAORId=c.id and g.active=true and a.accountType='real' and a.id=f.userId and c.id=g.parentResourceAORId  order by f.zoneId, a.loginName,b.speakerNumber, g.active desc, g.zoneId"
+		},
+		"ResAORsOnButtons": {
+			"Label": "ResAOR On Buttons with LineTypes",
+			"Category": "Resource AOR",
+			"TableName": "ResAOR On Buttons with LineTypes",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDI ID": "userCDIId",
+				"TrtZone": "TrtZone",
+				"Button Number": "buttonNumber",
+				"Button Label": "buttonLabel",
+				"ResourceAORId": "resourceAORId",
+				"ResourceAOR": "resourceAOR",
+				"Appearance": "appearance",
+				"ResType": "ResType",
+				"MBR-MRD/Hoot": "MBR-MRD/Hoot",
+				"Sig-MRD": "Sig-MRD",
+				"Hoot": "Hoot",
+				"resAorZone": "resAorZone",
+				"resZoneActive": "resZoneActive"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, f.zoneId as 'TrtZone', b.buttonNumber, b.buttonLabel, c.id as 'resourceAORId',c.resourceAOR, e.appearance, c.type as 'ResType', c.mediaBridgeRequired as 'MBR-MRD/Hoot', c.signaling as 'Sig-MRD', c.hoot as 'Hoot', g.zoneId as 'resAorZone', g.active as 'resZoneActive' from User a, Button b, ResourceAOR c, ButtonResourceAppearance e , LogonSession f, ResourceZone g where a.userCDIId=b.parentUserCDIId and e.resourceAORId=c.id and e.parentButtonId=b.id and g.active=true and a.accountType='real' and a.id=f.userId and c.id=g.parentResourceAORId  order by f.zoneId, a.loginName,b.buttonNumber, g.active desc, g.zoneId"
+		},
+		"OCCOnSpkr": {
+			"Label": "OCC On Spkr",
+			"Category": "Open Connection",
+			"TableName": "OCC On Spkr",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDI ID": "userCDIId",
+				"TrtZone": "TrtZone",
+				"Speaker Number": "speakerNumber",
+				"Label": "label",
+				"ActiveStatus": "activeStatus",
+				"ResourceAORId": "resourceAORId",
+				"ResourceAOR": "resourceAOR",
+				"ResAorZone": "resAorZone",
+				"ResZone Active": "resZoneActive"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, f.zoneId as 'TrtZone', b.speakerNumber, b.label, b.activeStatus, c.id as 'resourceAORId',c.resourceAOR, g.zoneId as 'resAorZone', g.active as 'resZoneActive' from User a, UserSpeakerChannel b, ResourceAOR c, LogonSession f, ResourceZone g where a.userCDIId=b.parentUserCDIId and b.resourceAORId=c.id and c.type='OpenConnexion' and a.accountType='real' and a.id=f.userId and c.id=g.parentResourceAORId  order by f.zoneId, a.loginName,b.speakerNumber, g.active desc, g.zoneId"
+		},
+		"OCCOnButtons": {
+			"Label": "OCC On Buttons",
+			"Category": "Open Connection",
+			"TableName": "OCC On Buttons",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDI ID": "userCDIId",
+				"TrtZone": "TrtZone",
+				"Button Number": "buttonNumber",
+				"Button Label": "buttonLabel",
+				"ResourceAORId": "resourceAORId",
+				"ResourceAOR": "resourceAOR",
+				"Appearance": "appearance",
+				"ResAorZone": "resAorZone",
+				"ResZone Active": "resZoneActive"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, f.zoneId as 'TrtZone', b.buttonNumber, b.buttonLabel, c.id as 'resourceAORId',c.resourceAOR, e.appearance, g.zoneId as 'resAorZone', g.active as 'resZoneActive' from User a, Button b, ResourceAOR c, ButtonResourceAppearance e , LogonSession f, ResourceZone g where a.userCDIId=b.parentUserCDIId and e.resourceAORId=c.id and e.parentButtonId=b.id and c.type='OpenConnexion' and a.accountType='real' and a.id=f.userId and c.id=g.parentResourceAORId  order by f.zoneId, a.loginName,b.buttonNumber, g.active desc, g.zoneId"
+		},
+		"ActiveOCConSpkr": {
+			"Label": "Active OCC on Spkr",
+			"Category": "Open Connection",
+			"TableName": "Active OCC on Spkr",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDIID": "userCDIId",
+				"Speaker Number": "speakerNumber",
+				"Speaker Label": "label",
+				"Active Status": "activeStatus",
+				"Resource AORId": "resourceAORId",
+				"Resource AOR": "resourceAOR",
+				"Zone ID": "zoneId"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, b.speakerNumber, b.label, b.activeStatus, c.id as 'resourceAORId',c.resourceAOR, f.zoneId from User a, UserSpeakerChannel b, ResourceAOR c, LogonSession f where a.userCDIId=b.parentUserCDIId and b.resourceAORId=c.id and c.type='OpenConnexion' and a.accountType='real' and a.id=f.userId and b.activeStatus=true order by f.zoneId, a.loginName,b.speakerNumber"
+		},
+		"OCCSpkrWithNoListnPerm": {
+			"Label": "OCCSpkrWithNoListnPerm Info",
+			"Category": "Open Connection",
+			"TableName": "OCCSpkrWithNoListn Permission",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDIID": "userCDIId",
+				"Speaker Number": "speakerNumber",
+				"Speaker Label": "label",
+				"Active Status": "activeStatus",
+				"ResourceAORId NoLstn": "resourceAORIdnoLstn"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, b.speakerNumber, b.label, b.activeStatus, c.id as resourceAORIdnoLstn from User a, UserSpeakerChannel b, ResourceAOR c where a.userCDIId=b.parentUserCDIId and b.resourceAORId=c.id and c.type='OpenConnexion' and a.accountType='real' and a.id not in (select listenersId from ResourceAORUserListenersMap d where c.id=d.resourceAORId)"
+		},
+		"OCCSpkrWithNoSpkrPerm": {
+			"Label": "OCCSpkrWithNoSpkrPerm Info",
+			"Category": "Open Connection",
+			"TableName": "OCCSpkrWithNoSpkr Permission",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDIID": "userCDIId",
+				"Speaker Number": "speakerNumber",
+				"Speaker Label": "label",
+				"Active Status": "activeStatus",
+				"ResourceAORId NoSpkr": "resourceAORIdnoSpkr"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, b.speakerNumber, b.label, b.activeStatus, c.id as resourceAORIdnoSpkr from User a, UserSpeakerChannel b, ResourceAOR c where a.userCDIId=b.parentUserCDIId and b.resourceAORId=c.id and c.type='OpenConnexion' and a.accountType='real' and a.id not in (select speakersId from ResourceAORUserSpeakersMap d where c.id=d.resourceAORId)"
+		},
+		"OCCButtonsWithNoListnPerm": {
+			"Label": "OCCButtonsWithNoListnPerm Info",
+			"Category": "Open Connection",
+			"TableName": "OCCButtonsWithNoListn Permission",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDIID": "userCDIId",
+				"Button Number": "buttonNumber",
+				"Button Label": "buttonLabel",
+				"ResourceAORId NoLstn": "resourceAORIdnoListn"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, b.buttonNumber, b.buttonLabel, c.id as resourceAORIdnoListn, e.appearance from User a, Button b, ResourceAOR c, ButtonResourceAppearance e where a.userCDIId=b.parentUserCDIId and e.resourceAORId=c.id and c.type='OpenConnexion' and a.accountType='real' and e.parentButtonId=b.id and a.id not in (select listenersId from ResourceAORUserListenersMap d where c.id=d.resourceAORId)"
+		},
+		"Lines": {
+			"Label": "Line Info",
+			"Category": "Line",
+			"TableName": "Line Information",
+			"ColumnNameHeaderMapping": {
+				"ResourceAOR ID": "resourceAORId",
+				"Resource AOR": "resourceAOR",
+				"Resource Type": "ResType",
+				"TYPE": "TYPE",
+				"Hoot": "Hoot",
+				"Sig-MRD": "Sig-MRD",
+				"Media Bridge Required": "MBR",
+				"AutoEst": "AutoEst",
+				"ResAor Zone": "resAorZone",
+				"ResZone Pref": "resZonePref",
+				"ResZone Active": "resZoneActive",
+				"TrunkAor ID": "TrunkAorId",
+				"Trunk AOR": "TrunkAOR",
+				"Trunk Type": "TrunkType",
+				"Trunk Name": "TrunkName"
+			},
+			"SQLString": "SELECT a.id AS 'resourceAORId', a.resourceAOR, a.type AS 'ResType',CASE WHEN a.type='Private' and a.hoot = TRUE THEN '[HOOT]' when a.type='Private' and a.signaling=true then '[MRD]' when a.type='Private' and a.signaling=false and a.hoot=false then '[ARD]' when a.type='Private' then '[Private]' else a.type END AS 'TYPE', a.hoot AS 'Hoot', a.signaling AS 'Sig-MRD', a.mediaBridgeRequired AS 'MBR', a.automaticEstablishment AS 'AutoEst', b.zoneId AS 'resAorZone', b.preference AS 'resZonePref', b.active AS 'resZoneActive', f.id AS 'TrunkAorId', f.aor AS 'TrunkAOR', f.trunkType AS 'TrunkType', f.uiName AS 'TrunkName' FROM ResourceAOR a, ResourceZone b LEFT JOIN (SELECT c.resourceZoneId, d.id, d.aor, e.trunkType,e.uiName FROM ResourceZoneTrunkAORTrunkAORsMap c, TrunkAOR d, Trunk e WHERE c.trunkAORsId = d.id AND d.parentTrunkId = e.id) f ON b.id = f.resourceZoneId WHERE a.id = b.parentResourceAORId ORDER BY a.resourceAOR, b.preference"
+		},
+		"OCCButtonsWithNoSpkrPerm": {
+			"Label": "OCCButtonsWithNoSpkrPerm Info",
+			"Category": "Open Connection",
+			"TableName": "OCCButtonsWithNoSpkr Permission",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"User CDIID": "userCDIId",
+				"Button Number": "buttonNumber",
+				"Button Label": "buttonLabel",
+				"ResourceAORId NoSpkr": "resourceAORIdnoSpkr"
+			},
+			"SQLString": "select a.loginName, a.id as userId, a.userCDIId, b.buttonNumber, b.buttonLabel, c.id as resourceAORIdnoSpkr, e.appearance from User a, Button b, ResourceAOR c, ButtonResourceAppearance e where a.userCDIId=b.parentUserCDIId and e.resourceAORId=c.id and c.type='OpenConnexion' and a.accountType='real' and e.parentButtonId=b.id and a.id not in (select speakersId from ResourceAORUserSpeakersMap d where c.id=d.resourceAORId)"
+		},
+		"PersonalDirNamesInfo": {
+                        "Label": "PersonalDirNamesInfo",
+                        "Category": "User",
+                        "TableName": "NameInfo",
+                        "ColumnNameHeaderMapping": {
+                                "loginName" : "loginName",
+                                "ID":"id",
+                                "FirstName":"firstName",
+                                "LastName":"lastName"
+                        },
+                        "SQLString": "select a.loginName, c.id,c.firstName, c.lastName from User a, UserCDI b, PersonalContact c where c.parentPersonalDirectoryId=b.personalDirectoryId and a.userCDIId=b.id"
+
+        },		
+		"LatestCommHistorybylinedata": {
+			"Label": "latestCommHistory Info",
+			"Category": "Line",
+			"TableName": "LatCommHistorybylineData Info",
+			"ColumnNameHeaderMapping": {
+				"Resource AOR": "resourceAOR",
+				"ResourceAOR ID": "resourceAORId",
+				"Rollover Appearance": "rolloverAppearance",
+				"Event Type": "eventType",
+				"Max Start Time": "maxstartTime"
+				},	
+				"SQLString": "select distinct b.resourceAOR, a.resourceAORId, a.rolloverAppearance, a.eventType, max(a.startTime) as maxstartTime from CommunicationHistory a, ResourceAOR b where a.resourceAORId=b.id and a.deviceChannelType='Handset' group by a.resourceAORId, a.rolloverAppearance, a.eventType order by a.resourceAORId,a.rolloverAppearance"
+
+		},
+		"Non-600ButtonsUsers":{
+			"Label": "Find Non-600ButtonsUsers Info",
+			"Category": "Button",
+			"TableName": "Non-600ButtonsUsers Info",
+			"ColumnNameHeaderMapping": {
+				"Login Name": "loginName",
+				"User ID": "userId",
+				"UserCDI ID": "userCDIId",
+				"No. of Buttons" : "NumofBtns"
+			},
+			"SQLString" : "select distinct c.loginName, c.id as userId, c.userCDIId, b.totalCount as NumOfBtns from User c, Button a inner join (select buttonNumber, parentUserCDIId, count(*) totalCount from Button group by Button.parentUserCDIId having count(*) >=2) b on b.buttonNumber = a.buttonNumber and b.parentUserCDIId = a.parentUserCDIId where c.userCDIId=a.parentUserCDIId and b.totalCount<>600"
+		},
+		"UserCDIwithnoUserId":{
+			"Label": "UserCDIwithnoUserId Info",
+			"Category": "User",
+			"TableName": "UserCDIwithnoUserId",
+			"ColumnNameHeaderMapping": {
+				"UserCDI Id": "UserCDI id",
+				"Intercom Extension":"intercomExtension",
+				"Personal ExtensionId":"personalExtensionId",
+				"User Id":"User id"	
+			},
+			"SQLString" : "select * from(select a.id as 'UserCDI id', a.intercomExtension, a.personalExtensionId, b.id as 'User id' from UserCDI a left join (select id, userCDIId from User) b on a.id = b.userCDIId)c where c.`User id` is null"
+
+		},
+		"ZoneandServerClusterInfo": {
+			"Label": "ZoneandServerCluster Info",
+			"Category": "Zone",
+			"TableName": "ZoneandServerCluster Info",
+			"ColumnNameHeaderMapping": {
+				"Zone Cluster": "ZoneCluster",
+				"VIP Address":"vIPAddress",
+				"IP Address": "iPAddress",
+				"Host Name":"hostName",
+				"Mac Address":"macAddress",
+				"Name":"name",
+				"Time Zone":"timeZone",
+				"City":"city",
+				"Country":"country"	
+			},
+			"SQLString":"select a.parentZoneId as ZoneCluster, a.vIPAddress, c.iPAddress,c.hostName,c.macAddress,e.name,e.timeZone,f.city,f.country from ServerCluster a, ServerClusterDeviceServerServersMap b, Device c, DeviceServer d, DunkinLocation e, Address f where a.id=b.serverClusterId and b.serversId=c.deviceServerId and c.deviceServerId=d.id and c.dunkinLocationId = e.id and e.addressId=f.id order by a.parentZoneId,c.iPAddress"	
+		},
+		"UserSpkrsDeviceResourceAORInfo": {
+			"Label":"UserSpkrsDeviceResourceAOR Info",
+			"Category": "Resource AOR",
+			"TableName": "UserSpkrsDeviceResourceAOR Info",
+			"ColumnNameHeaderMapping": {
+				"Login Name":"loginName",
+				"User ID":"userId",
+				"userCDI ID":"userCDIId",
+				"HandsetMute Option":"handsetMuteOption",
+				"MicMute Option":"micMuteOption",
+				"Device Id":"deviceId",
+				"Mac Address":"macAddress",
+				"Ip Address":"iPAddress",
+				"Turret ZoneId":"TrtZone",
+				"Speaker Number":"speakerNumber",
+				"label":"label",
+				"Active Status":"activeStatus",
+				"ResourceAORId":"resourceAORId",
+				"ResourceAOR":"resourceAOR",
+				"Appearance":"appearance",
+				"Buttonlatch":"buttonLatch",
+				"Id in Group1":"isInGroup1",
+				"Id in Group2":"isInGroup2",
+				"Resource Type":"ResType",
+				"MBR-MRD/Hoot":"MBR-MRD/Hoot",	
+				"Sig-MRD":"Sig-MRD",
+				"Hoot":"Hoot",
+				"ResorceAORZone":"resAorZone",
+				"ResourceZoneActive":"resZoneActive"
+			},
+                       "SQLString":"select a.loginName, a.id as userId, a.userCDIId, h.handsetMuteOption, h.micMuteOption, f.deviceId, i.macAddress, i.iPAddress, f.zoneId as 'TrtZone', b.speakerNumber, b.label, b.activeStatus, c.id as 'resourceAORId',c.resourceAOR, b.appearance, b.buttonLatch, b.isInGroup1, b.isInGroup2, c.type as 'ResType', c.mediaBridgeRequired as 'MBR-MRD/Hoot', c.signaling as 'Sig-MRD', c.hoot as 'Hoot', g.zoneId as 'resAorZone', g.active as 'resZoneActive' from User a, UserSpeakerChannel b, ResourceAOR c, LogonSession f, ResourceZone g, UserCDI h, Device i where f.deviceId=i.id and a.userCDIId=h.id and a.userCDIId=b.parentUserCDIId and b.resourceAORId=c.id and g.active=true and a.accountType='real' and a.id=f.userId and c.id=g.parentResourceAORId  order by f.zoneId, a.loginName,b.speakerNumber, g.active desc, g.zoneId"
+		},
+		"TurretInfo": {
+			"Label":"Turret Info",
+			"Category":"System",
+			"TableName":"Turret Info",
+			"ColumnNameHeaderMapping":{
+				"User Id":"UserId",
+				"UserCDI Id":"UserCDIId",
+				"Login Name":"LoginName",
+				"Device Id":"DeviceId",
+				"Mac Address":"MacAddress",
+				"IP Address":"IP_Address"
+			},
+		"SQLString":"select a.id as UserId, a.userCDIId as UserCDIId, a.loginName as LoginName, b.id as DeviceId, b.macAddress as MacAddress, b.IPAddress as IP_Address from User a, Device b, LogonSession c where a.id=c.userId and b.id=c.deviceId"
+		},
+		"JobDetails": {
+			"Label":"Job Details Info",
+			"Category":"System",
+			"TableName":"Job Details",
+			"ColumnNameHeaderMapping":{
+				"Description":"Description",
+				"Date/Hour":"Date/Hour",
+				"ZoneID":"zoneId",
+				"StartTimeCount":"Count"
+			},
+			"SQLString":"select distinct left(description, 22) as 'Description', left(startTime,10) as 'Date/Hour', zoneId, count(startTime) as 'Count' from Job  group by left(description, 22),left(startTime,10),zoneId"
+		},
+		"DuplicateButtons": {
+			"Label":"DuplicateButton Info",
+			"Category":"Button",
+			"TableName":"DuplicateButton Info",
+			"ColumnNameHeaderMapping":{
+				"Login Name":"loginName",
+				"Swap":"swap",
+				"ID":"id",
+				"AutoSignal":"autoSignal",
+				"ButtonLabel":"buttonLabel",
+				"ButtonLock":"buttonLock",
+				"ButtonNumber":"buttonNumber",
+				"ButtonType":"buttonType",
+				"Destination":"destination",
+				"divertOnImmorBusytoExtension":"divertOnImmorBusytoExtension",
+				"divertOnRNAtoExtension":"divertOnRNAtoExtension",
+				"divertReason":"divertReason",
+				"icon":"icon",
+				"includeInCallHistory":"includeInCallHistory",
+				"incomingActionCLI":"incomingActionCLI",
+				"incomingActionFloat":"incomingActionFloat",
+				"incomingActionPriority":"incomingActionPriority",
+				"incomingActionRings":"incomingActionRings",
+				"keySequence":"keySequence",
+				"personalPointOfContactId":"personalPointOfContactId",
+				"pointOfContactId":"pointOfContactId",
+				"ringTone":"ringTone",
+				"schemaDifference_blob_reserved":"schemaDifference_blob_reserved",
+				"schemaDifference_reserved":"schemaDifference_reserved",
+				"uiName":"uiName",
+				"lastModified":"lastModified",
+				"parentUserCDIId":"parentUserCDIId",
+				"DuplicateTotalCount":"Duplicate"
+			},
+			"SQLString":"select c.loginName, d.swap, a.*, b.totalCount as Duplicate from User c, UserCDI d, Button a inner join (select buttonNumber, parentUserCDIId, count(*) totalCount from Button group by Button.buttonNumber, Button.parentUserCDIId having count(*) >=2) b on b.buttonNumber = a.buttonNumber and b.parentUserCDIId = a.parentUserCDIId where c.userCDIId=a.parentUserCDIId and c.userCDIId=d.id"
+		},
+		"ButtonCountforResAOR": {
+			"Label":"ButtonCount perZone for each ResAOR",
+			"Category":"Resource AOR",
+			"TableName":"ButtonCount perZone for each ResAOR",
+			"ColumnNameHeaderMapping":{
+				"ResourceAorId":"resourceAORId",
+				"ResourceAOR":"resourceAOR",
+				"ResType":"ResType",
+				"MBR(MRD/Hoot)":"MBR(MRD/Hoot)",
+				"Sig-MRD":"Sig-MRD",
+				"Hoot":"Hoot",
+				"resAorZone":"resAorZone",
+				"resZoneActive":"resZoneActive",
+				"TrtZone":"TrtZone",
+				"NumberOfButtons":"NumBtns"
+			},
+ "SQLString":"select c.id as 'resourceAORId', c.resourceAOR, c.type as 'ResType', c.mediaBridgeRequired as 'MBR(MRD/Hoot)', c.signaling as 'Sig-MRD', c.hoot as 'Hoot', g.zoneId as 'resAorZone', g.active as 'resZoneActive', f.zoneId as 'TrtZone', count(*) as 'NumBtns' from User a, Button b, ResourceAOR c, ButtonResourceAppearance e , LogonSession f, ResourceZone g where a.userCDIId=b.parentUserCDIId and e.resourceAORId=c.id and e.parentButtonId=b.id and g.active=true and a.accountType='real' and a.id=f.userId and c.id=g.parentResourceAORId  group by c.id, g.zoneId, f.zoneId order by c.id, e.appearance, g.zoneId, g.active desc, f.zoneId, a.loginName, b.buttonNumber"
+		},
+		"SpeakerCountforResAOR": {	
+			"Label":"SpeakerCount perZone for each ResAOR",
+                        "Category":"Resource AOR",
+                        "TableName":"SpeakerCount perZone for each ResAOR",
+                        "ColumnNameHeaderMapping":{
+				"ResourceAorId":"resourceAORId",
+				"ResourceAOR":"resourceAOR",
+				"ResType":"ResType",
+				"MBR(MRD/Hoot)":"MBR(MRD/Hoot)",
+				"Sig-MRD":"Sig-MRD",
+				"Hoot":"Hoot",
+                                "resAorZone":"resAorZone",
+                                "resZoneActive":"resZoneActive",
+                                "TrtZone":"TrtZone",
+				"NumberofSpeakers":"NumSpkrs"
+			},
+"SQLString":"select c.id as 'resourceAORId', c.resourceAOR, c.type as 'ResType', c.mediaBridgeRequired as 'MBR(MRD/Hoot)', c.signaling as 'Sig-MRD', c.hoot as 'Hoot', g.zoneId as 'resAorZone', g.active as 'resZoneActive', f.zoneId as 'TrtZone', count(*) as 'NumSpkrs' from User a, UserSpeakerChannel b, ResourceAOR c, LogonSession f, ResourceZone g where a.userCDIId=b.parentUserCDIId and b.resourceAORId=c.id and g.active=true and a.accountType='real' and a.id=f.userId and c.id=g.parentResourceAORId group by c.id, g.zoneId, f.zoneId order by c.id, g.zoneId, g.active desc, f.zoneId, a.loginName, b.speakerNumber"
+		},
+		"CdiCounts":{
+                        "Label":"CDI Counts",
+                        "Category":"System",
+                        "TableName":"CDI Counts",
+                        "ColumnNameHeaderMapping":{ 
+                                "Iqmax": "IQ/Max",
+                                "Mini4": "Mini4",
+                                "Edge": "Edge",
+                                "Touch": "IQ/Max Touch",
+                                "PulseDevice": "PulseDevice",
+                                "UDA": "UDA"
+                        },
+"SQLString":"select(select concat('All: ',count(*)) from Device a, DeviceTurret b where a.deviceTypeId=3 and a.deviceTurretId=b.id and b.turretSoftwareLicense ='MAX') as 'IQ/Max',(select concat('All: ',count(*)) from Device a, DeviceTurret b where a.deviceTypeId=3 and a.deviceTurretId=b.id and b.turretSoftwareLicense ='Mini4') as 'Mini4',(select concat('All: ',count(*)) from Device a, DeviceTurret b where a.deviceTypeId=3 and a.deviceTurretId=b.id and (b.turretSoftwareLicense ='Edge' or b.turretSoftwareLicense ='Basic')) as 'Edge',(select concat('All: ',count(*)) from Device a, DeviceMercury b where a.deviceTypeId=7 and a.deviceMercuryId=b.id and b.turretSoftwareLicense ='Mercury') as 'IQ/Max Touch',(select concat('All: ',count(*)) from Device a, DevicePulse b where a.deviceTypeId=6 and a.devicePulseId=b.id and b.turretSoftwareLicense ='Pulse') as 'PulseDevice',(select concat('All: ',count(*)) from Device a where a.deviceTypeId=4) as 'UDA' union select (select concat('Actv: ',count(*)) from Device a, DeviceTurret b, LogonSession c where a.deviceTypeId=3 and a.deviceTurretId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='MAX' and c.sessionType='cdi') as 'IQ/Max',(select concat('Actv: ',count(*)) from Device a, DeviceTurret b, LogonSession c where a.deviceTypeId=3 and a.deviceTurretId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='Mini4' and c.sessionType='cdi') as 'Mini4',(select concat('Actv: ',count(*)) from Device a, DeviceTurret b, LogonSession c where a.deviceTypeId=3 and a.deviceTurretId=b.id and a.id=c.deviceId and (b.turretSoftwareLicense ='Edge' or b.turretSoftwareLicense ='Basic') and c.sessionType='cdi') as 'Edge',(select concat('Actv: ',count(*)) from Device a, DeviceMercury b, LogonSession c where a.deviceTypeId=7 and a.deviceMercuryId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='Mercury' and c.sessionType='cdi') as 'IQ/Max Touch',(select concat('Actv: ',count(*)) from Device a, DevicePulse b, LogonSession c where a.deviceTypeId=6 and a.devicePulseId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='Pulse' and c.sessionType='cdi') as 'PulseDevice',(select concat('Actv: ',count(*)) from Device a, LogonSession c where a.deviceTypeId=4 and a.id=c.deviceId and c.sessionType='cdi') as 'UDA' union select (select concat('LgOn: ',count(*)) from Device a, DeviceTurret b, LogonSession c where a.deviceTypeId=3 and a.deviceTurretId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='MAX' and c.sessionType='cdiuser') as 'IQ/Max',(select concat('LgOn: ',count(*)) from Device a, DeviceTurret b, LogonSession c where a.deviceTypeId=3 and a.deviceTurretId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='Mini4' and c.sessionType='cdiuser') as 'Mini4',(select concat('LgOn: ',count(*)) from Device a, DeviceTurret b, LogonSession c where a.deviceTypeId=3 and a.deviceTurretId=b.id and a.id=c.deviceId and (b.turretSoftwareLicense ='Edge' or b.turretSoftwareLicense ='Basic') and c.sessionType='cdiuser') as 'Edge',(select concat('LgOn: ',count(*)) from Device a, DeviceMercury b, LogonSession c where a.deviceTypeId=7 and a.deviceMercuryId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='Mercury' and c.sessionType='cdiuser') as 'IQ/Max Touch',(select concat('LgOn: ',count(*)) from Device a, DevicePulse b, LogonSession c where a.deviceTypeId=6 and a.devicePulseId=b.id and a.id=c.deviceId and b.turretSoftwareLicense ='Pulse' and c.sessionType='cdiuser') as 'PulseDevice',(select concat('LgOn: ',count(*)) from Device a, LogonSession c where a.deviceTypeId=4 and a.id=c.deviceId and c.sessionType='cdiuser') as 'UDA'"
+        },
+		"LicenseInfo":{
+			"Label":"License Info",
+			"Category":"System",
+			"TableName":"License Info",
+			"ColumnNameHeaderMapping":{
+				"FeatId":"FeatId",
+				"Name":"name",
+				"Hard Limit":"hardLimit",
+				"Soft Limit":"softLimit",
+				"User License Feat Count":"userLicFeatCnt",
+				"Dev License Feat Count": "devLicFeatCnt"
+			},
+"SQLString":"select lfeat.id as 'FeatId', lfeat.name, lcdfeat.hardLimit, lcdfeat.softLimit, userLic.userLicFeatCnt, devLic.devLicFeatCnt from LicensedFeature lcdfeat, LicensableFeature lfeat left join (select licensableFeatureId, count(licensableFeatureId) as 'userLicFeatCnt' from LicensedFeatureAssignedUser group by licensableFeatureId) as userLic on lfeat.id = userLic.licensableFeatureId left join (select licensableFeatureId, count(licensableFeatureId) as 'devLicFeatCnt' from LicensedFeatureAssignedDevice group by licensableFeatureId) as devLic on lfeat.id = devLic.licensableFeatureId where lcdfeat.licensableFeatureId=lfeat.id order by lfeat.id"
+		},
+		"UnlinkedButtons":{
+			"Label":"Unlinked Buttons",
+			"Category":"Button",
+			"TableName":"Unlinked Buttons",
+			"ColumnNameHeaderMapping":{
+				"User ID":"id",
+				"Login Name":"loginName",
+				"Button Number":"buttonNumber",
+				"Button Label":"buttonLabel",
+				"Button Type":"buttonType",
+				"Resource AOR ID":"resourceAORId",
+				"Appearance":"appearance",
+				"Resource AOR": "resourceAOR"
+			},
+"SQLString":"select a.id, a.loginName, b.buttonNumber, b.buttonLabel, b.buttonType, e.resourceAORId, e.appearance, e.resourceAOR from User a, Button b left join (select c.resourceAORId, c.appearance, d.resourceAOR,c.parentButtonId from ButtonResourceAppearance c, ResourceAOR d where d.id=c.resourceAORId) e on b.id=e.parentButtonId where a.userCDIId=b.parentUserCDIId and (b.buttonType='Resource' or b.buttonType='ResourceAndSpeedDial' or b.buttonType='SimplexConference' or b.buttonType='DuplexConference' or b.buttonType='OneButtonDivert') and e.resourceAORId is null order by a.loginName, b.buttonNumber"
+		},
+		"ReplicationConfig":{
+				"Label":"Replication Config",
+				"Category": "Zone",
+				"TableName":"Replication Config",
+				"ColumnNameHeaderMapping":{
+					"Zone ID": "ZoneID",
+					"Zone VIP": "ZoneVIP",
+					"Zone Name":"ZoneName",
+					"Instance Name":"InstanceName",
+					"Location Name":"locationName",
+					"Portal Zone": "Portal Zone",
+					"Replication Role":"replicationRole",
+					"Replication Enabled":"replicationEnabled",
+					"Is Default DC":"isDefaultDC",
+					"Tier 2 State":"tier2State",
+					"Floor":"floor",
+					"Address 1":"address1",
+					"Address 2":"address2",
+					"City":"city",
+					"Country":"country",
+					"State":"state",
+					"Time Zone":"timeZone",
+					"Schema Name":"schemaName",
+					"Software Version":"softwareVersion",
+					"BW Software Version":"bWSoftwareVersion",
+					"Location Type":"LocationType"
+				},
+"SQLString":"select a.zoneid as 'ZoneID', a.vip as 'ZoneVIP', a.name as 'ZoneName', a.instanceName as 'InstanceName', b.locationName, e.isPortalZone as 'Portal Zone', f.replicationRole, f.replicationEnabled, dc.isDefaultDC, dc.tier2State, c.floor, d.address1, d.address2, d.city, d.country, d.state, c.timeZone, e.schemaName, e.softwareVersion, e.bWSoftwareVersion, b.locationType as 'LocationType' from ZonesAndInstance a, ZonesAndLocationsImmutable b, DunkinLocation c, Address d, Zone e, InterzoneCommConfigZone f, Instance h, DataCenter dc where a.name=b.zoneName and b.locationName=c.name and a.zoneId=e.id and d.id=c.addressId and f.id=e.interzoneCommConfigZoneId and h.name=a.instanceName and dc.addressId = c.addressId order by a.zoneid;"
+		},
+		"ReplicationAudit":{
+				"Label":"ReplicationAudit",
+				"Category":"Zone",
+				"TableName":"Replication Audit",
+				"ColumnNameHeaderMapping":{
+					"Entity Name":"entityName",
+					"Entity ID":"entityId",
+					"Time of Failure":"timeOfFailure",
+					"Number of Attempts":"NbrOfAttempts",
+					"Last Modified":"max(lastModified)"
+				},
+				"SQLString":"select entityName, entityId, timeOfFailure, count(*) as 'NbrOfAttempts', max(lastModified) from ReplicationAuditLog group by entityName, entityId, timeOfFailure having count(*) >1 order by entityName, entityId"
+		},
+		"DevZnLocationAudit":{
+				"Label":"Dev Zone Location Audit",
+				"Category":"Zone",
+				"TableName": "Dev Zone Location Audit",
+				"ColumnNameHeaderMapping":{
+					"Dev ID":"DevId",
+					"Host Name":"hostName",
+					"Dev Location":"DevLoc",
+					"Zone ID":"ZnId",
+					"Zone Name":"ZnName",
+					"Zone Location":"ZnLoc",
+					"Zone Location Name":"ZnLocName",
+					"Address ID":"AddressId",
+					"Address Name":"AddresNm"
+				},
+"SQLString":"Select d.id as 'DevId', d.hostName, d.dunkinLocationId as 'DevLoc', z.id as 'ZnId', z.name as 'ZnName', z.dunkinLocationId as 'ZnLoc', dl.name as 'ZnLocName', dl.addressId as 'AddressId', a.name as 'AddresNm'  from Device d, Zone z, DunkinLocation dl, Address a where dl.addressId=a.id and z.dunkinLocationId=dl.id and d.dunkinLocationId <> z.dunkinLocationId and d.parentZoneId=z.id and d.deviceTypeId=5"
+		},
+		"CallsPerDay":{
+				"Label":"Calls Per Day",
+				"Category":"User",
+				"TableName":"Calls Per Day",
+				"ColumnNameHeaderMapping":{
+					"Date" : "Date",
+					"Zone" : "Zone",
+					"Count" : "Count"
+				},
+"SQLString":"select distinct left(a.startTime,10) as 'Date', c.parentZoneId as 'Zone', count(a.startTime) as 'Count' from CommunicationHistory a, User b, Device c where a.userId=b.id and a.deviceIdId=c.id and (a.eventType='Initiated' or a.eventType='Received') group by left(a.startTime,10),c.parentZoneId;"
+
+		},
+		"CallsPerDayPerUser":{
+				 "Label":"Calls Per Day Per User",
+				 "Category":"User",
+				 "TableName":"Calls Per Day Per User",
+				 "ColumnNameHeaderMapping":{
+					 "User ID":"userId",
+					 "Login Name":"loginName",
+					 "Device ID":"deviceIdId",
+					 "Zone":"Zone",
+					 "Date":"Date",
+					 "Count":"Count"
+				 },
+				"SQLString":"select distinct a.userId, b.loginName, a.deviceIdId, c.parentZoneId as 'Zone', left(a.startTime,10) as 'Date', count(a.startTime) as 'Count' from CommunicationHistory a, User b, Device c where a.userId=b.id and a.deviceIdId=c.id and (a.eventType='Initiated' or a.eventType='Received') group by left(a.startTime,10),a.userId;"
+		},
+		"Missing/DupeBtns":{
+				 "Label":"Missing/Dupe Buttons",
+				 "Category":"Button",
+				 "TableName":"Missing/Duplicate Buttons",
+				 "ColumnNameHeaderMapping":{
+					 "Login Name":"LoginName",
+					 "Button Number":"BtnNum",
+					 "Button Label":"BtnLbl",
+					 "Button Type":"BtnType",
+					 "Button Info":"BtnInfo"
+				 },
+				"SQLString":"select * from ((select c.loginName as 'LoginName', a.buttonNumber as 'BtnNum', a.buttonLabel as 'BtnLbl', a.buttonType as 'BtnType', b.totalCount as 'BtnInfo' from User c, UserCDI d, Button a inner join (select buttonNumber, parentUserCDIId, count(*) totalCount from Button group by Button.buttonNumber, Button.parentUserCDIId having count(*) >=2) b on b.buttonNumber = a.buttonNumber and b.parentUserCDIId = a.parentUserCDIId where c.userCDIId=a.parentUserCDIId and c.userCDIId=d.id) union (select u.loginName as 'LoginName', b.buttonNumber+1 as 'BtnNum', 'MISSING' as 'BtnLbl',  '[none]' as 'BtnType', b.parentUserCDIId*1000+b.buttonNumber+1 as 'BtnInfo' from Button b, User u where u.userCDIId=b.parentUserCDIId and b.parentUserCDIId*1000+b.buttonNumber+1 not in (select parentUserCDIId*1000+buttonNumber from Button) and b.buttonNumber != 600)) as btn  order by btn.LoginName, btn.BtnNum;"
+		}
+	}			
+}
+
