@@ -2,7 +2,7 @@ package session
 
 import (
 	"context"
-	con "dshusdock/go_project/internal/constants"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
 	"fmt"
 	"log"
 	"net/http"

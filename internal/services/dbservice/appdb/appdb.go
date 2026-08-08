@@ -1,12 +1,12 @@
 package appdb
 
 import (
-	con "dshusdock/go_project/internal/constants"
-	"dshusdock/go_project/internal/services/dbservice/mysqlifc"
-	DB "dshusdock/go_project/internal/services/dbservice/tables"
-	"dshusdock/go_project/internal/services/libraries/ssh"
-	"dshusdock/go_project/internal/services/messagebus"
-	u "dshusdock/go_project/internal/services/utilitysvc"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/services/dbservice/mysqlifc"
+	DB "github.com/dshusdock/proxmox_webgui/internal/services/dbservice/tables"
+	"github.com/dshusdock/proxmox_webgui/internal/services/libraries/ssh"
+	"github.com/dshusdock/proxmox_webgui/internal/services/messagebus"
+	u "github.com/dshusdock/proxmox_webgui/internal/services/utilitysvc"
 	"errors"
 	"log/slog"
 	"os"

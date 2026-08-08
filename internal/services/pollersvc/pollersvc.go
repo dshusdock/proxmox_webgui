@@ -1,9 +1,9 @@
 package pollersvc
 
 import (
-	"dshusdock/go_project/internal/constants"
-	"dshusdock/go_project/internal/services/apisvc"
-	"dshusdock/go_project/internal/services/messagebus"
+	"github.com/dshusdock/proxmox_webgui/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/services/apisvc"
+	"github.com/dshusdock/proxmox_webgui/internal/services/messagebus"
 	"log/slog"
 	"time"
 

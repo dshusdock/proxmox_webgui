@@ -1,12 +1,12 @@
 package base
 
 import (
-	"dshusdock/go_project/config"
-	con "dshusdock/go_project/internal/constants"
-	"dshusdock/go_project/internal/services/appmgmntsvc"
-	"dshusdock/go_project/internal/services/dbservice/tables"
-	s "dshusdock/go_project/internal/services/session"
-	"dshusdock/go_project/internal/services/utilitysvc"
+	"github.com/dshusdock/proxmox_webgui/config"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/services/appmgmntsvc"
+	"github.com/dshusdock/proxmox_webgui/internal/services/dbservice/tables"
+	s "github.com/dshusdock/proxmox_webgui/internal/services/session"
+	"github.com/dshusdock/proxmox_webgui/internal/services/utilitysvc"
 	"encoding/gob"
 	"log"
 	"log/slog"

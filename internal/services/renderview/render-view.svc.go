@@ -1,16 +1,16 @@
 package renderview
 
 import (
-	"dshusdock/go_project/config"
-	con "dshusdock/go_project/internal/constants"
-	"dshusdock/go_project/internal/render"
-	"dshusdock/go_project/internal/services/appmgmntsvc"
-	"dshusdock/go_project/internal/services/messagebus"
-	"dshusdock/go_project/internal/services/session"
+	"github.com/dshusdock/proxmox_webgui/config"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/render"
+	"github.com/dshusdock/proxmox_webgui/internal/services/appmgmntsvc"
+	"github.com/dshusdock/proxmox_webgui/internal/services/messagebus"
+	"github.com/dshusdock/proxmox_webgui/internal/services/session"
 	
-	"dshusdock/go_project/internal/views/base"
+	"github.com/dshusdock/proxmox_webgui/internal/views/base"
 
-	"dshusdock/go_project/internal/views/headervw"
+	"github.com/dshusdock/proxmox_webgui/internal/views/headervw"
 	
 	
 	"log/slog"

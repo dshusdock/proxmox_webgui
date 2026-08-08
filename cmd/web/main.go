@@ -1,12 +1,12 @@
 package main
 
 import (
-	"dshusdock/go_project/config"
-	"dshusdock/go_project/internal/constants"
-	"dshusdock/go_project/internal/handlers"
-	"dshusdock/go_project/internal/services/renderview"
-	"dshusdock/go_project/internal/services/session"
-	"dshusdock/go_project/internal/services/utilitysvc"
+	"github.com/dshusdock/proxmox_webgui/config"
+	"github.com/dshusdock/proxmox_webgui/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/handlers"
+	"github.com/dshusdock/proxmox_webgui/internal/services/renderview"
+	"github.com/dshusdock/proxmox_webgui/internal/services/session"
+	"github.com/dshusdock/proxmox_webgui/internal/services/utilitysvc"
 	"fmt"
 	"log"
 	"log/slog"

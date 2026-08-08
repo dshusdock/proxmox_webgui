@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 	"reflect"
-	con "dshusdock/go_project/internal/constants"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
 	"github.com/go-sql-driver/mysql"
 )
 

@@ -3,7 +3,7 @@ package unigydb
 import (
 	"bytes"
 	"database/sql"
-	con "dshusdock/go_project/internal/constants"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
 	"os"
 	"strconv"
 	"strings"

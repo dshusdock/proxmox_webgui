@@ -2,8 +2,8 @@ package appmgmntsvc
 
 import (
 	"context"
-	con "dshusdock/go_project/internal/constants"
-	"dshusdock/go_project/internal/services/session"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/services/session"
 	"encoding/gob"
 	"log/slog"
 	"os"

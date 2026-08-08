@@ -5,7 +5,7 @@ import (
 	"crypto/aes"
 	"crypto/cipher"
 	"crypto/rand"
-	"dshusdock/go_project/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/constants"
 	"encoding/base64"
 	"encoding/json"
 	"io"

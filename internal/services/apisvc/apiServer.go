@@ -3,7 +3,7 @@ package apisvc
 import (
 	"bytes"
 	"crypto/tls"
-	"dshusdock/go_project/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/constants"
 	"encoding/json"
 	"io"
 	"log/slog"

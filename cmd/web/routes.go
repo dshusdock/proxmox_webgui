@@ -2,9 +2,9 @@ package main
 
 import (
 	"context"
-	"dshusdock/go_project/config"
-	"dshusdock/go_project/internal/handlers"
-	"dshusdock/go_project/internal/services/jwtauthsvc"
+	"github.com/dshusdock/proxmox_webgui/config"
+	"github.com/dshusdock/proxmox_webgui/internal/handlers"
+	"github.com/dshusdock/proxmox_webgui/internal/services/jwtauthsvc"
 	"fmt"
 	"net/http"
 	"github.com/go-chi/chi"

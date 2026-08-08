@@ -1,7 +1,7 @@
 package config
 
 import (
-	"dshusdock/go_project/internal/constants"
+	"github.com/dshusdock/proxmox_webgui/internal/constants"
 
 	"github.com/alexedwards/scs/v2"
 )

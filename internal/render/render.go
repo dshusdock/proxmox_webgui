@@ -1,7 +1,7 @@
 package render
 
 import (
-	con "dshusdock/go_project/internal/constants"
+	con "github.com/dshusdock/proxmox_webgui/internal/constants"
 	"encoding/json"
 	"html/template"
 	"net/http"

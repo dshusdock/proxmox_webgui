@@ -1,8 +1,8 @@
 package tables
 
 import (
-	"dshusdock/go_project/internal/services/dbservice/mysqlifc"
-	"dshusdock/go_project/internal/services/utilitysvc"
+	"github.com/dshusdock/proxmox_webgui/internal/services/dbservice/mysqlifc"
+	"github.com/dshusdock/proxmox_webgui/internal/services/utilitysvc"
 	"fmt"
 	"log/slog"
 )
